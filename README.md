@@ -21,7 +21,7 @@ Todo está en `index.html`, sin dependencias. Los textos, enlaces y el orden de 
 
 Para sustituir un esquema por una captura real, guarda la imagen como `capturas/<id>.png` (por ejemplo `capturas/scopus.png`).
 
-Los logos se cargan del icono público de cada sitio. Si alguno no aparece (Scopus, Dialnet, MIAR o CORE no lo ofrecen), se muestran sus letras; para poner el logo, guarda `logos/<id>.png`.
+Los logos se cargan del icono público de cada sitio. Si alguno no aparece (Scopus, Dialnet, MIAR o ICORE no lo ofrecen), se muestran sus letras; para poner el logo, guarda `logos/<id>.png`.
 
 ## Aviso
 
