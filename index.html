@@ -421,9 +421,9 @@ const SHOTS = {
   depo:['openpolicyfinder.jisc.ac.uk',['Revista','Política'],1,'Puedes subir','Versión aceptada','Y con qué embargo'],
   codigo:['zenodo.org',['Registro'],0,'DOI','10.5281/…','Licencia abierta']
 };
-const LOGO = {plumx:'plumanalytics.com', dim:'dimensions.ai', sjr:'scimagojr.com', alt:'altmetric.com', idr:'dialnet.unirioja.es', dialnetc:'dialnet.unirioja.es', jcr:'clarivate.com', wos:'clarivate.com'};
+const LOGO = {plumx:'plumanalytics.com', dim:'dimensions.ai', sjr:'scimagojr.com', alt:'altmetric.com', idr:'dialnet.unirioja.es', dialnetc:'dialnet.unirioja.es', jcr:'clarivate.com', wos:'clarivate.com', spi:'csic.es'};
 for(const [k,s] of Object.entries(S)){ s.id=k; s.dom=LOGO[k]||(s.url?new URL(s.url).hostname.replace(/^www\./,''):''); }
-GS_PLUS.dom='scholar.google.com';
+GS_PLUS.dom='scholar.google.com'; GS_PLUS.id='gs';
 
 const NOTHING = {
   pub:'Apóyate en el medio. Si el trabajo es reciente, dilo: aún no ha tenido tiempo de citarse.',
@@ -468,7 +468,10 @@ let st, hist=[];
 const fresh=()=>({view:'area',area:null,tipo:null,d:0,i:0,picks:{},noacc:[]});
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const badge=o=>`<span class="badge" style="--sc:${o.c}">${o.m}${o.dom?`<img alt="" src="https://www.google.com/s2/favicons?sz=128&domain=${o.dom}" onload="this.parentNode.classList.add('lg')" onerror="this.remove()">`:''}</span>`;
+const badge=o=>`<span class="badge" style="--sc:${o.c}">${o.m}${o.dom?`<img alt="" src="logos/${o.id}.png" data-f="https://www.google.com/s2/favicons?sz=128&domain=${o.dom}" onload="lg(this)" onerror="nx(this)">`:''}</span>`;
+/* Logo: primero logos/<id>.png (si lo añades), luego el icono público del sitio, y si no hay, las letras */
+function lg(i){ i.naturalWidth>=32 ? i.parentNode.classList.add('lg') : nx(i); }
+function nx(i){ const f=i.dataset.f; if(f){ i.removeAttribute('data-f'); i.src=f; } else i.remove(); }
 function shot(s){
   const h=SHOTS[s.id]; if(!h) return '';
   const [url,tabs,on,lab,val,ex]=h;
