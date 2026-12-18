@@ -209,12 +209,12 @@ const GS_PLUS={m:'GS',c:'#4285f4',t:'Ahora abre Google Scholar y apunta también
 /* m = letras del icono · c = color · name = cómo se llama la fuente · title = titular alternativo */
 const S = {
   /* — Impacto del trabajo — */
-  wos:{name:'Web of Science', m:'WoS', c:'#5e33bf', url:'https://www.webofscience.com', acc:SUB, ind:'Citas en Web of Science',
-    look:'Las citas de tu trabajo («Times Cited»).',
-    where:'Busca por título o DOI y abre el registro. Si aparece un trofeo de «Highly Cited Paper», apúntalo. Si tu universidad tiene InCites, mira también el impacto normalizado (CNCI).',
-    good:'Tiene bastantes citas para su año, o el CNCI es mayor que 1.',
-    how:'Son citas «depuradas»: solo cuentan las que vienen de revistas indexadas. El CNCI compara con la media mundial de tu área y año: 1 es la media, 1,5 es un 50 % más.',
-    say:'Cuenta con __ citas en Web of Science.', plus:GS_PLUS},
+  wos:{name:'Web of Science', m:'WoS', c:'#5e33bf', url:'https://www.webofscience.com', acc:SUB, ind:'Impacto normalizado (CNCI)',
+    look:'El impacto normalizado (CNCI) y las citas («Times Cited»).',
+    where:'Busca por título o DOI y abre el registro. Las citas están arriba a la derecha. El CNCI está más abajo: baja hasta el bloque de comparativa de citas («benchmarking»), que solo aparece si tu universidad lo tiene contratado.',
+    good:'El CNCI es mayor que 1. Si no te sale ese bloque: tiene bastantes citas para su año.',
+    how:'El CNCI compara tus citas con la media mundial de tu área, año y tipo de documento: 1 es la media, 1,5 es un 50 % más. Las citas de Web of Science son «depuradas»: solo cuentan las de revistas indexadas. Si ves un trofeo de «Highly Cited Paper», apúntalo también.',
+    say:'Ha recibido un __ % más de citas que la media mundial de su área (CNCI de __, __ citas en Web of Science).', plus:GS_PLUS},
   scopus:{name:'Scopus', m:'Sc', c:'#e9711c', url:'https://www.scopus.com', acc:SUB, ind:'Impacto normalizado (FWCI)',
     look:'El FWCI y el percentil de citas.',
     where:'Busca por título o DOI, abre el documento y entra en «Métricas».',
@@ -392,7 +392,7 @@ const S = {
 /* Esquema de dónde sale el dato: [dirección, [clics], pestaña activa, etiqueta, valor de ejemplo, extra]
    Para usar una captura real, guarda capturas/<id>.png (p. ej. capturas/scopus.png) y sustituirá al esquema. */
 const SHOTS = {
-  wos:['webofscience.com',['Buscar','Registro completo'],1,'Times Cited','29','Columna derecha'],
+  wos:['webofscience.com',['Buscar','Registro completo','Baja hasta «benchmarking»'],2,'CNCI','1,46','Times Cited 29'],
   scopus:['scopus.com',['Buscar','Documento','Métricas'],2,'FWCI','1,53','Percentil 92'],
   libre:['openalex.org',['Buscar','Ficha del trabajo'],1,'FWCI','1,8','Percentil de citas 90'],
   dialnetc:['dialnet.unirioja.es/metricas',['Tu nombre','Perfil','Publicaciones'],2,'Citas','12','Junto a cada título'],
