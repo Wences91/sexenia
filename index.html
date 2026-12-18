@@ -541,8 +541,11 @@ function render(){
        ${p?`<div class="tip">${badge(p)}<div><b>Una recomendación</b><p>${esc(p.t)}</p></div></div>`:''}
        <button class="btn go wide" id="cont">${fin?'Ver mi receta':'A otra cosa: '+DIMS[st.d+1].name.toLowerCase()} →</button>`;
   } else if(st.view==='none'){
-    const dim=DIMS[st.d];
-    h=`<p class="eyebrow">${dim.name}</p><h1>Aquí no hay nada. <em>Y no pasa nada.</em></h1>
+    const dim=DIMS[st.d], dry=dim.id==='medio'&&st.picks.pub===null;
+    if(dry) h=`<p class="eyebrow">Ni impacto ni medio</p><h1>Aquí no hay de dónde rascar. <em>Considera otra.</em></h1>
+       <div class="note">Esta aportación no tiene indicios ni de impacto ni del medio donde se publicó. Lo más sensato es presentar otra en su lugar y dejar esta como reserva.</div>
+       <div class="row2"><button class="btn go" id="again">Probar con otra aportación</button><button class="btn no" id="cont">Seguir con esta</button></div>`;
+    else h=`<p class="eyebrow">${dim.name}</p><h1>Aquí no hay nada. <em>${dim.id==='medio'?'Piénsatelo.':'Y no pasa nada.'}</em></h1>
        <div class="note">${NOTHING[dim.id]}</div>
        <button class="btn go wide" id="cont">${st.d+1===DIMS.length?'Ver mi receta':'A otra cosa'} →</button>`;
   } else {
@@ -551,9 +554,9 @@ function render(){
       return s ? `<div class="item">${badge(s)}<div><div class="dim">${d.name}</div><div class="what">${esc(s.ind)}</div><p>«${esc(s.say)}»</p>${s.plus===GS_PLUS?'<p class="extra">+ citas de Google Scholar</p>':''}</div></div>`
                : `<div class="item">${badge({m:'–',c:'#c26a00'})}<div><div class="dim">${d.name}</div><div class="what">Sin evidencias</div><p>${NOTHING[d.id]}</p></div></div>`;
     }).join('');
-    const n=DIMS.filter(d=>st.picks[d.id]).length;
-    h=`<p class="eyebrow">Tu receta</p><h1>${n?`Con ${n===1?'esto':'estos '+n} <em>basta.</em>`:'Esta aportación <em>flojea.</em>'}</h1>
-       <p class="lead">${n?'Un bloque corto por apartado, rellenando los huecos. No añadas más por añadir.':'Prueba con otra aportación.'}</p>
+    const dry=!st.picks.pub&&!st.picks.medio, n=dry?0:DIMS.filter(d=>st.picks[d.id]).length;
+    h=`<p class="eyebrow">Tu receta</p><h1>${n?`Con ${n===1?'esto':'estos '+n} <em>basta.</em>`:'Mejor presenta <em>otra.</em>'}</h1>
+       <p class="lead">${n?'Un bloque corto por apartado, rellenando los huecos. No añadas más por añadir.':'Sin indicios de impacto ni del medio, esta aportación no se sostiene. Prueba con otra.'}</p>
        <div class="recipe">${items}</div>
        <div class="row2"><button class="btn go" id="again">Otra aportación</button><button class="btn no" id="copy">Copiar</button><button class="btn no" onclick="print()">Imprimir</button></div>
        <h3>Antes de enviar</h3>
