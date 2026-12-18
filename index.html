@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sexenia · Qué indicadores pongo</title>
+<style>
+:root{
+  --bg:#f5f5f7; --card:rgba(255,255,255,.78); --solid:#fff; --ink:#1d1d1f; --mute:#6e6e73; --line:rgba(0,0,0,.08); --soft:rgba(118,118,128,.12);
+  --blue:#0071e3; --green:#12a150; --amber:#c26a00; --shadow:0 20px 60px rgba(0,0,0,.10);
+  --g1:#0a84ff; --g2:#bf5af2; --g3:#ff375f; --g4:#ff9f0a; --blob:.55;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000; --card:rgba(28,28,30,.72); --solid:#1c1c1e; --ink:#f5f5f7; --mute:#a1a1a6; --line:rgba(255,255,255,.12); --soft:rgba(118,118,128,.24);
+  --blue:#2997ff; --green:#30d158; --amber:#ff9f0a; --shadow:0 20px 60px rgba(0,0,0,.6); --blob:.38;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font-family:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+a{color:var(--blue);text-decoration:none}
+
+/* Fondo vivo */
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.sky i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(90px);opacity:var(--blob);animation:drift 26s ease-in-out infinite alternate}
+.sky i:nth-child(1){background:var(--g1);left:-22vmax;top:-26vmax}
+.sky i:nth-child(2){background:var(--g2);right:-26vmax;top:-12vmax;animation-duration:32s;animation-delay:-8s}
+.sky i:nth-child(3){background:var(--g4);left:18vmax;bottom:-44vmax;animation-duration:38s;animation-delay:-15s;opacity:calc(var(--blob)*.7)}
+@keyframes drift{to{transform:translate(9vmax,7vmax) scale(1.18)}}
+#fx{position:fixed;inset:0;z-index:20;pointer-events:none}
+
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:14px 22px}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:18px;display:flex;align-items:center;gap:9px}
+.logo{width:26px;height:26px;border-radius:8px;background:conic-gradient(from 210deg,var(--g1),var(--g2),var(--g3),var(--g4),var(--g1));box-shadow:0 4px 14px rgba(191,90,242,.45)}
+.nav{margin-left:auto;display:flex;gap:6px}
+.ghost{padding:8px 15px;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap;background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--line)}
+.ghost:hover{color:var(--blue)} .ghost[hidden]{display:none}
+
+.rail{display:flex;gap:8px;max-width:720px;margin:4px auto 0;padding:0 22px}
+.rail[hidden]{display:none}
+.seg{flex:1;min-width:0}
+.seg i{display:block;height:6px;border-radius:6px;background:var(--soft);overflow:hidden;position:relative}
+.seg i::after{content:"";position:absolute;inset:0;border-radius:6px;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.seg.now i::after{transform:scaleX(.5);background:linear-gradient(90deg,var(--g1),var(--g2))}
+.seg.ok i::after{transform:scaleX(1);background:var(--green)}
+.seg.skip i::after{transform:scaleX(1);background:var(--amber)}
+.seg b{display:block;margin-top:8px;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.now b{color:var(--ink)}
+
+main{max-width:720px;margin:0 auto;padding:40px 22px 90px}
+.screen>*{animation:in .6s cubic-bezier(.2,.8,.2,1) both}
+.screen>*:nth-child(2){animation-delay:.06s}.screen>*:nth-child(3){animation-delay:.12s}
+.screen>*:nth-child(4){animation-delay:.18s}.screen>*:nth-child(5){animation-delay:.24s}.screen>*:nth-child(n+6){animation-delay:.3s}
+@keyframes in{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin:0 0 12px;
+  background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+h1{font-size:clamp(38px,8vw,64px);line-height:1.02;letter-spacing:-.04em;margin:0 0 16px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--g1),var(--g2) 45%,var(--g3) 80%,var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent;
+  background-size:200% 100%;animation:shine 7s linear infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.lead{font-size:21px;color:var(--mute);margin:0 0 34px;max-width:30em;font-weight:500}
+
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.tile{position:relative;text-align:left;padding:24px 22px 22px;border-radius:28px;background:var(--card);backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid var(--line);min-height:190px;display:flex;flex-direction:column;overflow:hidden;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tile::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:linear-gradient(135deg,var(--c1),var(--c2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.tile:hover{transform:translateY(-6px) scale(1.015);box-shadow:var(--shadow)}
+.tile:hover::before{opacity:1}
+.tile:active{transform:scale(.97)}
+.tile .ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:28px;margin-bottom:auto;
+  background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 10px 24px color-mix(in srgb,var(--c2) 45%,transparent)}
+.tile strong{display:block;font-size:20px;letter-spacing:-.02em;line-height:1.15;margin-top:22px}
+.tile small{display:block;color:var(--mute);font-size:14.5px;margin-top:5px}
+
+.card{position:relative;background:var(--card);backdrop-filter:blur(30px) saturate(180%);border:1px solid var(--line);border-radius:34px;padding:30px;box-shadow:var(--shadow);overflow:hidden}
+.card::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:var(--sc);opacity:.16;filter:blur(40px)}
+.src{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.badge{flex:none;width:76px;height:76px;border-radius:22px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:25px;letter-spacing:-.03em;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--sc) 78%,#fff),var(--sc));box-shadow:0 14px 30px color-mix(in srgb,var(--sc) 50%,transparent);animation:pop .7s cubic-bezier(.3,1.6,.5,1) both .15s}
+@keyframes pop{from{transform:scale(.4) rotate(-12deg);opacity:0}}
+.badge{position:relative;overflow:hidden}
+.badge img{position:absolute;inset:0;margin:auto;width:60%;height:60%;object-fit:contain;opacity:0}
+.badge.lg{background:#fff;color:transparent;border:1px solid var(--line)}
+.badge.lg img{opacity:1}
+.shot{margin:0 0 20px;border-radius:20px;border:1px solid var(--line);background:var(--solid);overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.shot img.real{display:block;width:100%}
+.bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--soft)}
+.bar u{width:10px;height:10px;border-radius:50%;background:#ff5f57}.bar u:nth-child(2){background:#febc2e}.bar u:nth-child(3){background:#28c840}
+.bar span{margin-left:8px;flex:1;font-size:12.5px;color:var(--mute);background:var(--solid);border-radius:8px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px;padding:12px 16px 0;flex-wrap:wrap;align-items:center}
+.tabs b{font-size:13px;font-weight:700;padding:6px 12px;border-radius:10px;color:var(--mute)}
+.tabs b.on{background:color-mix(in srgb,var(--sc) 16%,transparent);color:var(--ink);box-shadow:inset 0 -3px 0 var(--sc)}
+.tabs s{text-decoration:none;color:var(--mute);font-size:13px}
+.pane{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:16px 18px 20px}
+.sk{display:grid;gap:9px}.sk i{height:9px;border-radius:5px;background:var(--soft)}.sk i:nth-child(1){width:82%;height:13px}.sk i:nth-child(2){width:96%}.sk i:nth-child(3){width:64%}.sk i:nth-child(4){width:78%}
+.spot{position:relative;min-width:132px;padding:12px 16px;border-radius:16px;border:2.5px solid var(--sc);background:color-mix(in srgb,var(--sc) 9%,var(--solid));text-align:center;animation:pulse 2s ease-in-out infinite}
+.spot small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.spot strong{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.spot em{display:block;font-style:normal;font-size:12.5px;color:var(--mute);margin-top:2px}
+.spot::after{content:"👆 aquí";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font-size:11.5px;font-weight:800;background:var(--sc);color:#fff;padding:2px 9px;border-radius:999px;white-space:nowrap}
+@keyframes pulse{50%{box-shadow:0 0 0 9px color-mix(in srgb,var(--sc) 20%,transparent)}}
+.cap{font-size:12px;color:var(--mute);text-align:center;margin:-10px 0 18px}
+@media (max-width:540px){.pane{grid-template-columns:1fr}.sk{display:none}}
+.src h2{font-size:clamp(26px,5vw,34px);letter-spacing:-.03em;margin:0;line-height:1.08}
+.pill{display:inline-block;margin-top:8px;font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--mute)}
+.pill.free{color:var(--green)}
+.look{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin:0 0 10px}
+.where{font-size:16.5px;color:var(--mute);margin:0 0 20px}
+.good{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:20px;background:color-mix(in srgb,var(--green) 13%,transparent);margin-bottom:20px}
+.good span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+.good p{margin:0;font-size:17.5px;font-weight:700;color:var(--green)}
+.good small{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;opacity:.8}
+.open{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:16px;padding:10px 18px;border-radius:999px;background:var(--soft)}
+.open:hover{background:var(--blue);color:#fff}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;color:var(--blue);font-size:15px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+details p{margin:10px 0 0;color:var(--mute);font-size:15.5px}
+
+.ask{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:34px 0 14px;text-align:center}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{padding:19px 18px;border-radius:22px;font-size:18px;font-weight:700;transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,filter .2s}
+.btn:hover{transform:translateY(-3px)} .btn:active{transform:scale(.96)}
+.btn.yes{color:#fff;background:linear-gradient(135deg,#34c759,#12a150);box-shadow:0 14px 30px rgba(18,161,80,.38)}
+.btn.go{color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 14px 30px rgba(120,90,255,.4)}
+.btn.no{background:var(--card);backdrop-filter:blur(20px);border:1px solid var(--line)}
+.btn small{display:block;font-weight:600;font-size:13px;opacity:.85;margin-top:2px}
+.link{display:block;margin:16px auto 0;color:var(--mute);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.link:hover{color:var(--ink)}
+
+/* Acierto */
+.win{text-align:center;padding-top:10px}
+.check{width:128px;height:128px;margin:0 auto 26px;display:block}
+.check circle{fill:none;stroke:var(--green);stroke-width:6;stroke-linecap:round;stroke-dasharray:352;stroke-dashoffset:352;animation:draw .7s cubic-bezier(.6,0,.2,1) forwards;transform:rotate(-90deg);transform-origin:center}
+.check path{fill:none;stroke:var(--green);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:draw .45s .55s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.win h1{margin-bottom:10px}.win .lead{margin:0 auto 26px}
+.tip{text-align:left;display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:26px;background:var(--card);backdrop-filter:blur(30px);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:26px}
+.tip .badge{width:54px;height:54px;border-radius:16px;font-size:19px}
+.tip b{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.tip p{margin:0;font-size:18px;font-weight:600;line-height:1.35}
+.wide{width:100%}
+
+.note{border-radius:26px;padding:24px;background:var(--card);backdrop-filter:blur(30px);border:1px solid var(--line);font-size:18px;font-weight:500;margin-bottom:24px}
+.recipe{display:grid;gap:14px;margin-bottom:28px}
+.item{display:flex;gap:16px;align-items:flex-start;background:var(--card);backdrop-filter:blur(30px);border:1px solid var(--line);border-radius:26px;padding:20px}
+.item .badge{width:54px;height:54px;border-radius:16px;font-size:19px;animation:none}
+.item .dim{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}
+.item .what{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:2px 0 6px}
+.item p{font-size:15.5px;color:var(--mute);margin:0}
+.item .extra{margin-top:8px;color:var(--ink);font-weight:600}
+h3{font-size:24px;letter-spacing:-.02em;margin:44px 0 14px;font-weight:800}
+.checks{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.checks label{display:flex;gap:12px;font-size:16px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.checks input{flex:none;margin-top:3px;accent-color:var(--green);width:18px;height:18px}
+.rules{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));padding:0;margin:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.rules li::before{content:counter(r);display:block;font-size:34px;font-weight:800;line-height:1;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--g1),var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rules b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.row2{display:flex;flex-wrap:wrap;gap:12px}.row2 .btn{flex:1;min-width:150px}
+footer{max-width:720px;margin:0 auto;padding:0 22px 40px;color:var(--mute);font-size:13px}
+@media (max-width:540px){.actions{grid-template-columns:1fr}.brand span{display:none}.card{padding:22px;border-radius:28px}.badge{width:60px;height:60px;font-size:20px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.check circle,.check path{stroke-dashoffset:0}}
+@media print{header,.rail,.row2,footer,.sky,#fx{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="sky"><i></i><i></i><i></i></div>
+<canvas id="fx"></canvas>
+<header>
+  <div class="brand"><i class="logo"></i>Sexenia</div>
+  <div class="nav">
+    <button class="ghost" id="back" hidden>‹ Atrás</button>
+    <button class="ghost" id="reset" hidden>Empezar de nuevo</button>
+  </div>
+</header>
+<div class="rail" id="rail" hidden></div>
+<main id="app"></main>
+<footer>Guía orientativa basada en <a href="https://doi.org/10.3145/thinkepi.2025.e19a06" target="_blank" rel="noopener">Minimalismo bibliométrico</a> (Arroyo-Machado, 2025). Los umbrales son reglas prácticas, no criterios oficiales: revisa siempre la convocatoria vigente de ANECA.</footer>
+
+<script>
+/* ───────── Contenido: edita aquí textos, enlaces y orden ───────── */
+const DIMS = [
+  {id:'pub',   name:'Impacto del trabajo',  q:'¿Cuánto se ha citado?'},
+  {id:'medio', name:'Relevancia del medio', q:'¿Dónde se publicó?'},
+  {id:'social',name:'Impacto social',       q:'¿Ha salido de la academia?'},
+  {id:'abierta',name:'Ciencia abierta',     q:'¿Puede leerlo cualquiera?'}
+];
+const AREAS = [
+  {id:'tec', ico:'🔬', c:['#0a84ff','#5e5ce6'], t:'Ciencias, Salud e Ingeniería', s:'Revistas internacionales'},
+  {id:'soc', ico:'🏛️', c:['#bf5af2','#ff375f'], t:'Ciencias Sociales', s:'Economía, Educación, Psicología…'},
+  {id:'hum', ico:'📜', c:['#ff9f0a','#ff375f'], t:'Humanidades, Arte y Derecho', s:'Español, libros, revistas nacionales'}
+];
+const TIPOS = [
+  {id:'art', ico:'📄', c:['#0a84ff','#64d2ff'], t:'Artículo', s:'Lo más habitual'},
+  {id:'lib', ico:'📚', c:['#30d158','#0a84ff'], t:'Libro o capítulo', s:''},
+  {id:'con', ico:'🎤', c:['#bf5af2','#5e5ce6'], t:'Congreso', s:'Ponencia en actas'},
+  {id:'otr', ico:'🧩', c:['#ff9f0a','#ff375f'], t:'Otra cosa', s:'Patente, software, datos…'}
+];
+
+const FREE='Gratis', SUB='Con suscripción';
+const GS_PLUS={m:'GS',c:'#4285f4',t:'Ahora abre Google Scholar y apunta también sus citas: serán las más altas. Con eso, a otra cosa.'};
+/* m = letras del icono · c = color · name = cómo se llama la fuente · title = titular alternativo */
+const S = {
+  /* — Impacto del trabajo — */
+  wos:{name:'Web of Science', m:'WoS', c:'#5e33bf', url:'https://www.webofscience.com', acc:SUB, ind:'Citas en Web of Science',
+    look:'Las citas de tu trabajo («Times Cited»).',
+    where:'Busca por título o DOI y abre el registro. Si aparece un trofeo de «Highly Cited Paper», apúntalo. Si tu universidad tiene InCites, mira también el impacto normalizado (CNCI).',
+    good:'Tiene bastantes citas para su año, o el CNCI es mayor que 1.',
+    how:'Son citas «depuradas»: solo cuentan las que vienen de revistas indexadas. El CNCI compara con la media mundial de tu área y año: 1 es la media, 1,5 es un 50 % más.',
+    say:'Cuenta con __ citas en Web of Science.', plus:GS_PLUS},
+  scopus:{name:'Scopus', m:'Sc', c:'#e9711c', url:'https://www.scopus.com', acc:SUB, ind:'Impacto normalizado (FWCI)',
+    look:'El FWCI y el percentil de citas.',
+    where:'Busca por título o DOI, abre el documento y entra en «Métricas».',
+    good:'El FWCI es mayor que 1, o el percentil es 75 o más.',
+    how:'1 es la media mundial de trabajos de tu misma área, año y tipo. Un 1,53 significa «un 53 % más de citas que la media». Percentil 90 = estás en el 10 % más citado.',
+    say:'Ha recibido un __ % más de citas que la media mundial de su área (FWCI de __, percentil __, Scopus).', plus:GS_PLUS},
+  libre:{name:'OpenAlex', m:'OA', c:'#111827', url:'https://openalex.org', acc:FREE, ind:'Impacto normalizado (OpenAlex)',
+    look:'El FWCI y el percentil de citas.',
+    where:'Pega el título o el DOI en el buscador y abre la ficha del trabajo.',
+    good:'El FWCI es mayor que 1, o el percentil es 75 o más.',
+    how:'Es gratis y cubre muchas más revistas, también nacionales. Sirve cuando tu trabajo no está en Web of Science ni en Scopus, o no tienes acceso.',
+    say:'Su impacto normalizado es de __ (FWCI, OpenAlex), por encima de la media mundial de su área.', plus:GS_PLUS},
+  dialnetc:{name:'Dialnet Métricas', m:'Dn', c:'#c8102e', url:'https://dialnet.unirioja.es/metricas', acc:FREE, ind:'Citas en Dialnet',
+    look:'Las citas que recibe tu trabajo.',
+    where:'Busca tu nombre, entra en tu perfil y mira la lista de publicaciones con sus citas.',
+    good:'Tiene citas y está entre lo más citado de tu perfil.',
+    how:'Es la fuente natural para lo publicado en español en Sociales, Humanidades y Derecho, que las bases internacionales apenas recogen.',
+    say:'Ha recibido __ citas según Dialnet Métricas.', plus:GS_PLUS},
+  gs:{name:'Google Scholar', m:'GS', c:'#4285f4', url:'https://scholar.google.com', acc:FREE, ind:'Citas en Google Scholar',
+    look:'El número de «Citado por».',
+    where:'Busca el título entre comillas. El dato sale debajo del resultado.',
+    good:'Tiene citas y, al abrir la lista, ves que te citan trabajos serios.',
+    how:'Da el recuento más alto posible porque no filtra calidad ni duplicados. Abre la lista y quédate con una o dos citas que merezca la pena nombrar.',
+    say:'Acumula __ citas en Google Scholar, entre ellas __.'},
+  uso:{name:'Web de la revista', title:'Mira las visitas y descargas', m:'↓', c:'#34a0a4', url:'', acc:FREE, ind:'Uso: visitas y descargas',
+    look:'Visitas y descargas del trabajo.',
+    where:'En la página del artículo en la revista (pestaña «Métricas») o en la ficha de tu repositorio.',
+    good:'Hay cifras claras que puedas dar con su fuente.',
+    how:'Si el trabajo es reciente es normal no tener citas. El uso demuestra que se lee. No lo presentes como citas.',
+    say:'Suma __ visitas y __ descargas en __.'},
+  resenas:{name:'Reseñas', title:'Busca reseñas del libro', m:'Rs', c:'#8e5a2b', link:'Dialnet', url:'https://dialnet.unirioja.es', acc:FREE, ind:'Reseñas',
+    look:'Reseñas del libro en revistas académicas.',
+    where:'Busca el título en Dialnet y en Google Scholar junto a la palabra «reseña».',
+    good:'Hay al menos una reseña en una revista reconocida.',
+    how:'En Humanidades una buena reseña vale tanto como las citas.',
+    say:'Ha sido reseñado en __.'},
+  usootro:{name:'Plataforma de publicación', title:'Mira quién lo usa', m:'↻', c:'#34a0a4', link:'Zenodo', url:'https://zenodo.org', acc:FREE, ind:'Uso y reutilización',
+    look:'Descargas, reutilizaciones y citas.',
+    where:'Datos: Zenodo o DataCite. Software: GitHub. Patentes: Lens o Espacenet («citada por», licencias).',
+    good:'Hay uso real por terceros: descargas, proyectos que lo reutilizan, licencias.',
+    how:'Aquí no hay indicador estándar. Vale más una evidencia concreta de quién lo usa que muchas cifras.',
+    say:'Ha sido descargado __ veces y reutilizado por __.'},
+
+  /* — Relevancia del medio — */
+  jcr:{name:'Journal Citation Reports', m:'JCR', c:'#5e33bf', url:'https://jcr.clarivate.com', acc:SUB, ind:'Cuartil JCR',
+    look:'El cuartil de la revista en su categoría.',
+    where:'Busca la revista, entra en «Rank by Journal Impact Factor» y mira el año en que publicaste.',
+    good:'Es Q1 o Q2 en alguna categoría.',
+    how:'El cuartil importa más que el número del factor de impacto. Si la revista bajó ese año, puedes usar el año en que enviaste el artículo, explicándolo.',
+    say:'Publicado en __, revista Q__ del JCR en la categoría __ (puesto __ de __, año __).',
+    plus:{m:'✋',c:'#12a150',t:'No añadas más índices de revistas: con el JCR basta.'}},
+  sjr:{name:'Scimago (SJR)', m:'SJR', c:'#f08a24', url:'https://www.scimagojr.com', acc:FREE, ind:'Cuartil SJR',
+    look:'El cuartil de la revista en su categoría.',
+    where:'Busca la revista, baja al gráfico «Quartiles» y mira tu año.',
+    good:'Es Q1 o Q2 en alguna categoría.',
+    how:'Se basa en Scopus y cubre más revistas que el JCR. Comprueba que la revista siga indexada: si Scopus la retiró, tendrás que justificarlo.',
+    say:'Publicado en __, revista Q__ del SJR en la categoría __ (año __).',
+    plus:{m:'✋',c:'#12a150',t:'No añadas más índices de revistas: con este basta.'}},
+  idr:{name:'Índice Dialnet de Revistas', m:'IDR', c:'#c8102e', url:'https://dialnet.unirioja.es/metricas/idr', acc:FREE, ind:'Cuartil IDR',
+    look:'El cuartil de la revista en su ámbito.',
+    where:'Elige tu ámbito, busca la revista y mira tu año.',
+    good:'Es C1 o C2.',
+    how:'Es el índice de referencia para revistas españolas de Sociales, Humanidades y Derecho.',
+    say:'Publicado en __, revista C__ del Índice Dialnet de Revistas en __ (año __).'},
+  fecyt:{name:'Sello FECYT', m:'F', c:'#00839b', url:'https://calidadrevistas.fecyt.es', acc:FREE, ind:'Sello FECYT',
+    look:'Si la revista tiene el Sello de Calidad y su cuartil en el ranking.',
+    where:'Buscador de revistas con sello, ficha de la revista.',
+    good:'Tiene el sello vigente.',
+    how:'Acredita la calidad editorial de revistas españolas. Mejor aún si está en C1 o C2 del ranking FECYT.',
+    say:'La revista cuenta con el Sello de Calidad FECYT (cuartil C__ en __).'},
+  sellos:{name:'MIAR', title:'Mira dónde está indexada', m:'Mi', c:'#3a6ea5', url:'https://miar.ub.edu', acc:FREE, ind:'Indexación de la revista',
+    look:'En qué bases selectivas está: ERIH PLUS, Latindex Catálogo 2.0, DOAJ, ESCI.',
+    where:'Pega el ISSN en MIAR y lo verás de un vistazo.',
+    good:'Está en al menos una base exigente.',
+    how:'Nombra solo una o dos. Una lista larga de bases de datos no impresiona.',
+    say:'La revista está indexada en __ y __.'},
+  editorial:{name:'Web de la revista', title:'Mira cómo revisa la revista', m:'✎', c:'#6e6e73', url:'', acc:FREE, ind:'Calidad editorial',
+    look:'Revisión por pares, comité editorial y tasa de aceptación.',
+    where:'En la web de la revista: «Sobre la revista» o «Proceso editorial».',
+    good:'Hay revisión por pares externa y puedes dar el dato.',
+    how:'Es el último recurso. Si no hay nada sólido, plantéate presentar otra aportación.',
+    say:'La revista aplica revisión por pares doble ciego y acepta el __ % de los envíos.'},
+  spi:{name:'SPI', m:'SPI', c:'#b5179e', url:'https://spi.csic.es', acc:FREE, ind:'Prestigio editorial (SPI)',
+    look:'La posición de la editorial en el ranking.',
+    where:'«Prestigio editorial», ranking general o por disciplinas, busca tu editorial.',
+    good:'Está en el primer cuartil de tu disciplina.',
+    how:'Es el ranking de editoriales más reconocido en España. Di la posición y el total.',
+    say:'Publicado en __, editorial en el puesto __ de __ del ranking SPI de __.'},
+  cea:{name:'Sello CEA-APQ', m:'CEA', c:'#00839b', url:'https://www.selloceaapq.es', acc:FREE, ind:'Sello de la colección',
+    look:'Si la colección del libro tiene el sello de calidad.',
+    where:'Listado de colecciones con sello, busca la tuya.',
+    good:'La colección tiene el sello.',
+    how:'Lo conceden ANECA, FECYT y UNE: garantiza que la colección revisa los originales.',
+    say:'Forma parte de la colección __, distinguida con el sello CEA-APQ.'},
+  libromedio:{name:'Editorial', title:'Mira cómo revisa la editorial', m:'✎', c:'#6e6e73', url:'', acc:FREE, ind:'Calidad de la editorial',
+    look:'Si hubo revisión por pares y quién dirige la colección.',
+    where:'En la web de la editorial y en los créditos del libro.',
+    good:'Puedes acreditar evaluación externa del original.',
+    how:'Evita autoediciones y editoriales donde se paga por publicar sin revisión.',
+    say:'El libro superó una evaluación externa y forma parte de la colección __.'},
+  core:{name:'Ranking CORE', m:'A*', c:'#0a84ff', url:'https://portal.core.edu.au/conf-ranks/', acc:FREE, ind:'Categoría CORE',
+    look:'La categoría del congreso: A*, A, B o C.',
+    where:'Busca el congreso por nombre o siglas, edición más cercana a tu año.',
+    good:'Es A* o A.',
+    how:'En Informática e Ingeniería los congresos top equivalen a buenas revistas. Alternativa: el rating GII-GRIN-SCIE.',
+    say:'Presentado en __, congreso de categoría __ en el ranking CORE.'},
+  actas:{name:'Actas del congreso', title:'Mira las actas', m:'📑', c:'#6e6e73', url:'', acc:FREE, ind:'Actas y tasa de aceptación',
+    look:'La serie de las actas y la tasa de aceptación.',
+    where:'En el prólogo de las actas o la web del congreso.',
+    good:'Serie reconocida (IEEE, ACM, LNCS) y aceptación baja.',
+    how:'La tasa de aceptación es el dato que mejor demuestra que el congreso es selectivo.',
+    say:'Las actas se publican en __ y el congreso aceptó el __ % de los envíos.'},
+  otromedio:{name:'Aval externo', title:'Mira quién lo avala', m:'★', c:'#ff9f0a', url:'', acc:FREE, ind:'Aval externo',
+    look:'Quién lo ha evaluado, concedido, seleccionado o comprado.',
+    where:'Patente: registro y licencia. Software o datos: quién lo adopta. Obra: dónde se expuso.',
+    good:'Un tercero independiente y exigente ha dicho «sí».',
+    how:'Patente concedida con examen previo, internacional o licenciada; software adoptado por terceros; obra en una institución de prestigio.',
+    say:'__ fue concedida o seleccionada por __ tras un proceso de evaluación.'},
+
+  /* — Impacto social — */
+  alt:{name:'Altmetric', m:'Am', c:'#e0218a', url:'https://www.altmetric.com/solutions/free-tools/bookmarklet/', acc:FREE, ind:'Atención social (Altmetric)',
+    look:'Menciones en noticias, políticas y Wikipedia.',
+    where:'Instala el botón gratuito «Altmetric it!», abre la página de tu artículo y púlsalo. Muchas revistas ya muestran la rosquilla de colores.',
+    good:'Hay menciones en noticias, políticas o Wikipedia.',
+    how:'Lo que vale es quién te menciona, no la puntuación sola. Si además estás en el 25 % con más atención, dilo.',
+    say:'Ha sido mencionado en __ noticias y __ documentos de políticas (Altmetric).',
+    plus:{m:'✋',c:'#12a150',t:'No busques en más sitios: con esto ya está demostrado.'}},
+  dim:{name:'Dimensions', m:'Dim', c:'#1f6feb', url:'https://app.dimensions.ai', acc:FREE, ind:'Atención social (Altmetric, vía Dimensions)',
+    look:'La rosquilla de colores de Altmetric: menciones en noticias, políticas y Wikipedia.',
+    where:'Busca tu trabajo por título o DOI en la versión gratuita y abre su ficha. Pulsa la rosquilla para ver quién lo menciona.',
+    good:'Hay menciones en noticias, políticas o Wikipedia.',
+    how:'Lo que vale es quién te menciona, no la puntuación sola. Si además estás en el 25 % con más atención, dilo.',
+    say:'Ha sido mencionado en __ noticias y __ documentos de políticas (Altmetric).',
+    plus:{m:'✋',c:'#12a150',t:'No busques en más sitios: con esto ya está demostrado.'}},
+  plumx:{name:'PlumX', title:'¿Tienes Scopus? Mira PlumX', here:'Sigues en Scopus: mira PlumX', m:'Px', c:'#6a994e', url:'https://www.scopus.com', link:'Scopus', acc:SUB, ind:'Menciones (PlumX)',
+    look:'Menciones en noticias y citas en documentos de políticas.',
+    where:'En Scopus, en el mismo documento: «Métricas» y luego «PlumX».',
+    good:'Hay menciones en medios o una cita en un informe, guía o norma.',
+    how:'Una sola cita en un documento de un ministerio, la OMS o la Comisión Europea es una evidencia muy potente.',
+    say:'Ha sido citado en el documento __ de __.'},
+  worldcat:{name:'WorldCat', m:'W', c:'#f08a24', url:'https://search.worldcat.org', acc:FREE, ind:'Presencia en bibliotecas',
+    look:'En cuántas bibliotecas está el libro.',
+    where:'Busca el título o el ISBN. En España, también REBIUN.',
+    good:'Está en bastantes bibliotecas, mejor si hay extranjeras.',
+    how:'Para libros es la mejor señal de difusión. Nombra dos o tres bibliotecas relevantes además del total.',
+    say:'Está disponible en __ bibliotecas según WorldCat, entre ellas __.'},
+  manual:{name:'Tus evidencias', title:'Busca tus propias evidencias', m:'🔎', c:'#6e6e73', url:'', acc:FREE, ind:'Evidencias de impacto social',
+    look:'Noticias, entrevistas, uso en docencia, guías profesionales, premios.',
+    where:'Busca el título entre comillas en Google y Google Noticias. Revisa quién te escribió por este trabajo.',
+    good:'Tienes al menos una evidencia concreta, con enlace.',
+    how:'Una evidencia real y comprobable vale más que cualquier cifra.',
+    say:'Sus resultados fueron recogidos por __ y se utilizan en __.'},
+
+  /* — Ciencia abierta — */
+  oa:{name:'Repositorio', title:'Búscalo en tu repositorio', m:'🔓', c:'#f6a609', url:'', acc:FREE, ind:'Acceso abierto',
+    look:'Si está depositado en el repositorio de tu universidad o en Zenodo.',
+    where:'Busca el título en el repositorio institucional.',
+    good:'Está, y cualquiera puede descargarlo.',
+    how:'Ojo: que la revista sea de acceso abierto no es lo mismo que estar en un repositorio. Apunta el enlace permanente (handle o DOI).',
+    say:'Disponible en acceso abierto en el repositorio __ (__).'},
+  depo:{name:'Repositorio', title:'Deposítalo ahora', m:'⬆', c:'#f6a609', link:'Open Policy Finder', url:'https://openpolicyfinder.jisc.ac.uk', acc:FREE, ind:'Depósito en repositorio',
+    look:'Qué versión te deja depositar la revista.',
+    where:'Busca la revista en Open Policy Finder y sube esa versión al repositorio de tu universidad. Tu biblioteca te ayuda.',
+    good:'Ya lo has subido y tienes el enlace.',
+    how:'Casi siempre se puede depositar la versión aceptada (el último Word tras la revisión), aunque la revista sea de pago.',
+    say:'Disponible en acceso abierto en el repositorio __ (__).'},
+  codigo:{name:'Zenodo', title:'Mira si está en abierto', m:'Z', c:'#1b6ec2', url:'https://zenodo.org', acc:FREE, ind:'Datos y código abiertos',
+    look:'Si está publicado en abierto con DOI y licencia.',
+    where:'En Zenodo, GitHub u OSF, ficha del registro.',
+    good:'Tiene DOI, licencia abierta y cualquiera puede reutilizarlo.',
+    how:'Si aún no lo está, subirlo a Zenodo lleva diez minutos y te da un DOI citable.',
+    say:'Publicado en abierto en __ con DOI __ y licencia __.'}
+};
+
+/* Esquema de dónde sale el dato: [dirección, [clics], pestaña activa, etiqueta, valor de ejemplo, extra]
+   Para usar una captura real, guarda capturas/<id>.png (p. ej. capturas/scopus.png) y sustituirá al esquema. */
+const SHOTS = {
+  wos:['webofscience.com',['Buscar','Registro completo'],1,'Times Cited','29','Columna derecha'],
+  scopus:['scopus.com',['Buscar','Documento','Métricas'],2,'FWCI','1,53','Percentil 92'],
+  libre:['openalex.org',['Buscar','Ficha del trabajo'],1,'FWCI','1,8','Percentil de citas 90'],
+  dialnetc:['dialnet.unirioja.es/metricas',['Tu nombre','Perfil','Publicaciones'],2,'Citas','12','Junto a cada título'],
+  gs:['scholar.google.com',['«Título entre comillas»','Resultados'],1,'Citado por','221','Debajo del resultado'],
+  uso:['web de la revista',['Artículo','Métricas'],1,'Descargas','1.252','Visitas 2.729'],
+  resenas:['dialnet.unirioja.es',['Buscar'],0,'Busca','título + reseña','Tipo: reseña'],
+  usootro:['zenodo.org',['Registro'],0,'Descargas','840','Columna derecha'],
+  jcr:['jcr.clarivate.com',['Revista','Rank by Journal Impact Factor'],1,'Cuartil','Q1','Puesto 12 de 95'],
+  sjr:['scimagojr.com',['Revista','Quartiles'],1,'Cuartil','Q1','Por categoría y año'],
+  idr:['dialnet.unirioja.es/metricas/idr',['Ámbito','Revista'],1,'Cuartil','C1','Año de publicación'],
+  fecyt:['calidadrevistas.fecyt.es',['Buscador','Revista'],1,'Sello','Vigente','Cuartil C2'],
+  sellos:['miar.ub.edu',['ISSN','Ficha'],1,'Indexada en','ERIH PLUS','DOAJ · ESCI'],
+  editorial:['web de la revista',['Sobre la revista','Proceso editorial'],1,'Revisión','Doble ciego','Aceptación 18 %'],
+  spi:['spi.csic.es',['Prestigio editorial','Por disciplinas'],1,'Posición','8 de 104','Tu disciplina'],
+  cea:['selloceaapq.es',['Colecciones con sello'],0,'Sello','Sí','Tu colección'],
+  libromedio:['web de la editorial',['Colección','Normas'],1,'Evaluación','Por pares','Comité científico'],
+  core:['portal.core.edu.au',['Conference Ranks','Buscar'],1,'Rank','A*','Columna «Rank»'],
+  actas:['actas del congreso',['Prólogo'],0,'Aceptación','23 %','Envíos y aceptados'],
+  otromedio:['registro oficial',['Ficha'],0,'Estado','Concedida','Con examen previo'],
+  alt:['altmetric.com',['Tu artículo','Botón Altmetric it!'],1,'Noticias','7','Políticas 2 · Wikipedia 1'],
+  dim:['app.dimensions.ai',['Buscar','Ficha','Rosquilla Altmetric'],2,'Noticias','7','Políticas 2 · Wikipedia 1'],
+  plumx:['scopus.com',['Documento','Métricas','PlumX'],2,'Menciones','5','Citas en políticas 1'],
+  worldcat:['search.worldcat.org',['Libro','Bibliotecas que lo tienen'],1,'Bibliotecas','148','En todo el mundo'],
+  manual:['news.google.com',['«Título entre comillas»'],0,'Busca','tu título','Y revisa tu correo'],
+  oa:['repositorio de tu universidad',['Buscar','Ficha'],1,'Enlace','handle','Con el PDF descargable'],
+  depo:['openpolicyfinder.jisc.ac.uk',['Revista','Política'],1,'Puedes subir','Versión aceptada','Y con qué embargo'],
+  codigo:['zenodo.org',['Registro'],0,'DOI','10.5281/…','Licencia abierta']
+};
+const LOGO = {plumx:'plumanalytics.com', dim:'dimensions.ai', sjr:'scimagojr.com', alt:'altmetric.com', idr:'dialnet.unirioja.es', dialnetc:'dialnet.unirioja.es', jcr:'clarivate.com', wos:'clarivate.com'};
+for(const [k,s] of Object.entries(S)){ s.id=k; s.dom=LOGO[k]||(s.url?new URL(s.url).hostname.replace(/^www\./,''):''); }
+GS_PLUS.dom='scholar.google.com';
+
+const NOTHING = {
+  pub:'Apóyate en el medio. Si el trabajo es reciente, dilo: aún no ha tenido tiempo de citarse.',
+  medio:'Sin indicios del medio, esta aportación es difícil de defender. Valora cambiarla por otra.',
+  social:'No pasa nada: la mayoría de trabajos no lo tienen. No lo fuerces ni lo inventes.',
+  abierta:'Importante: ANECA pide que esté en un repositorio. Habla con tu biblioteca antes de enviar.'
+};
+
+function social(){
+  const p=st.picks||{}, no=st.noacc||[];
+  if(p.pub==='scopus') return ['plumx','dim','manual'];      // ya está en Scopus: PlumX primero
+  return no.includes('scopus') ? ['dim','manual'] : ['dim','plumx','manual'];
+}
+function route(a,t){
+  if(t==='lib') return {pub:['gs',a==='tec'?'scopus':'dialnetc','resenas'], medio:['spi','cea','libromedio'], social:['worldcat','alt','manual'], abierta:['oa','depo']};
+  if(t==='con') return {pub:['scopus','wos','gs','uso'], medio:['core','actas'], social:social(), abierta:['oa','depo']};
+  if(t==='otr') return {pub:['usootro','gs'], medio:['otromedio'], social:['alt','manual'], abierta:['codigo']};
+  const soc=social(), ab=['oa','depo'];
+  if(a==='tec') return {pub:['wos','scopus','libre','gs','uso'], medio:['jcr','sjr','sellos','editorial'], social:soc, abierta:ab};
+  if(a==='soc') return {pub:['wos','scopus','dialnetc','gs','uso'], medio:['jcr','sjr','idr','fecyt','sellos','editorial'], social:soc, abierta:ab};
+  return {pub:['dialnetc','gs','scopus','uso'], medio:['idr','fecyt','sjr','sellos','editorial'], social:soc, abierta:ab};
+}
+
+const CHECKS = [
+  'Muchos autores: explica qué hiciste tú.',
+  'Revista de otra área: justifica por qué encaja con tu campo.',
+  'Revisión muy rápida: aporta pruebas de que hubo revisión por pares.',
+  'Revista retirada de Scopus o JCR: mejor elige otra aportación.',
+  'Es una revisión bibliográfica: se evalúa con más exigencia.',
+  'No está en un repositorio: deposítala antes de enviar.'
+];
+const RULES = [
+  ['Comprende','Si no sabes explicarlo, no lo pongas.'],
+  ['Menos es más','Uno bueno por apartado.'],
+  ['Solo lo relevante','Indicadores conocidos.'],
+  ['Sin repetir','No lo mismo desde tres fuentes.'],
+  ['Ordena','Un bloque corto por apartado.']
+];
+
+/* ───────── Motor ───────── */
+let st, hist=[];
+const fresh=()=>({view:'area',area:null,tipo:null,d:0,i:0,picks:{},noacc:[]});
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const badge=o=>`<span class="badge" style="--sc:${o.c}">${o.m}${o.dom?`<img alt="" src="https://www.google.com/s2/favicons?sz=128&domain=${o.dom}" onload="this.parentNode.classList.add('lg')" onerror="this.remove()">`:''}</span>`;
+function shot(s){
+  const h=SHOTS[s.id]; if(!h) return '';
+  const [url,tabs,on,lab,val,ex]=h;
+  return `<div class="shot"><img class="real" alt="Captura de ${esc(s.name)}" src="capturas/${s.id}.png" onload="this.nextElementSibling.remove();this.parentNode.nextElementSibling.remove()" onerror="this.remove()"><div>
+    <div class="bar"><u></u><u></u><u></u><span>${esc(url)}</span></div>
+    <div class="tabs">${tabs.map((x,k)=>`${k?'<s>›</s>':''}<b class="${k===on?'on':''}">${esc(x)}</b>`).join('')}</div>
+    <div class="pane"><div class="sk"><i></i><i></i><i></i><i></i></div><div class="spot"><small>${esc(lab)}</small><strong>${esc(val)}</strong><em>${esc(ex)}</em></div></div>
+  </div></div><p class="cap">Esquema orientativo con valores de ejemplo</p>`;
+}
+function go(patch){hist.push(JSON.stringify(st));Object.assign(st,patch);render();}
+function back(){if(hist.length){st=JSON.parse(hist.pop());render();}}
+function restart(){hist=[];st=fresh();render();}
+$('#back').onclick=back; $('#reset').onclick=restart;
+
+const list=()=>route(st.area,st.tipo)[DIMS[st.d].id];
+const nextDim=()=> st.d+1<DIMS.length ? {d:st.d+1,i:0,view:'step'} : {view:'end'};
+function keep(){ go({picks:{...st.picks,[DIMS[st.d].id]:list()[st.i]},view:'kept'}); burst(70); }
+function miss(na){
+  const noacc=na===true?[...st.noacc,list()[st.i]]:st.noacc;
+  if(st.i+1<list().length) go({i:st.i+1,noacc});
+  else go({picks:{...st.picks,[DIMS[st.d].id]:null},view:'none',noacc});
+}
+
+function rail(){
+  const r=$('#rail'), show=!['area','tipo'].includes(st.view); r.hidden=!show; if(!show)return;
+  r.innerHTML=DIMS.map((d,k)=>{
+    const p=st.picks[d.id]; let c=p?'ok':p===null?'skip':'';
+    if(st.view==='step'&&k===st.d) c='now';
+    return `<div class="seg ${c}"><i></i><b>${k+1} · ${d.name}</b></div>`;
+  }).join('');
+}
+const tiles=l=>`<div class="tiles">${l.map(o=>`<button class="tile" data-id="${o.id}" style="--c1:${o.c[0]};--c2:${o.c[1]}">
+  <span class="ico">${o.ico}</span><strong>${o.t}</strong>${o.s?`<small>${o.s}</small>`:''}</button>`).join('')}</div>`;
+
+function render(){
+  const app=$('#app'); $('#back').hidden=!hist.length; $('#reset').hidden=st.view==='area'; rail();
+  let h='';
+  if(st.view==='area'){
+    h=`<p class="eyebrow">Sexenios sin líos</p><h1>Tus indicadores, <em>en cuatro clics.</em></h1>
+       <p class="lead">Te digo dónde mirar, qué apuntar y cuándo parar. Empieza por tu área.</p>${tiles(AREAS)}`;
+  } else if(st.view==='tipo'){
+    h=`<p class="eyebrow">Una aportación cada vez</p><h1>¿Qué vas a <em>presentar?</em></h1>
+       <p class="lead">Repite esto con cada una de tus cinco aportaciones.</p>${tiles(TIPOS)}`;
+  } else if(st.view==='step'){
+    const dim=DIMS[st.d], l=list(), s=S[l[st.i]], last=st.i===l.length-1, sub=s.acc===SUB;
+    const here=s.here&&st.picks.pub==='scopus';
+    const title=here?s.here:s.title||(sub?`¿Tienes ${s.name}?`:`Abre ${s.name}`);
+    h=`<p class="eyebrow">${dim.name} · intento ${st.i+1} de ${l.length}</p><h1>${dim.q}</h1>
+    <div class="card" style="--sc:${s.c}">
+      <div class="src">${badge(s)}<div><h2>${esc(title)}</h2><span class="pill ${sub?'':'free'}">${s.acc}</span></div></div>
+      <p class="look">${esc(s.look)}</p>
+      <p class="where">${esc(s.where)}</p>
+      ${shot(s)}
+      <div class="good"><span>✓</span><p><small>Sale bien si</small>${esc(s.good)}</p></div>
+      ${s.url?`<a class="open" href="${s.url}" target="_blank" rel="noopener">Abrir ${esc(s.link||s.name)} ↗</a>`:''}
+      <details><summary>¿Cómo se lee esto?</summary><p>${esc(s.how)}</p></details>
+    </div>
+    <p class="ask">¿Aparece y el valor es positivo?</p>
+    <div class="actions">
+      <button class="btn yes" id="yes">Sí, el valor es positivo<small>Me lo quedo y paro</small></button>
+      <button class="btn no" id="no">No aparece o el valor no es positivo<small>${last?'No tengo nada más':'Dame otra opción'}</small></button>
+    </div>
+    ${sub&&!here?`<button class="link" id="noacc">No tengo ${esc(s.link||s.name)}</button>`:''}`;
+  } else if(st.view==='kept'){
+    const dim=DIMS[st.d], s=S[st.picks[dim.id]], fin=st.d+1===DIMS.length;
+    const p=s.plus&&!(s.plus===GS_PLUS&&s===S.gs)?s.plus:null;
+    h=`<div class="win"><svg class="check" viewBox="0 0 128 128"><circle cx="64" cy="64" r="56"/><path d="M40 66l17 17 32-36"/></svg>
+       <h1>Para. <em>Ya lo tienes.</em></h1>
+       <p class="lead">Quédate con <strong>${esc(s.ind)}</strong>. No mires nada más de este apartado.</p></div>
+       ${p?`<div class="tip">${badge(p)}<div><b>Una recomendación</b><p>${esc(p.t)}</p></div></div>`:''}
+       <button class="btn go wide" id="cont">${fin?'Ver mi receta':'A otra cosa: '+DIMS[st.d+1].name.toLowerCase()} →</button>`;
+  } else if(st.view==='none'){
+    const dim=DIMS[st.d];
+    h=`<p class="eyebrow">${dim.name}</p><h1>Aquí no hay nada. <em>Y no pasa nada.</em></h1>
+       <div class="note">${NOTHING[dim.id]}</div>
+       <button class="btn go wide" id="cont">${st.d+1===DIMS.length?'Ver mi receta':'A otra cosa'} →</button>`;
+  } else {
+    const items=DIMS.map(d=>{
+      const id=st.picks[d.id], s=S[id];
+      return s ? `<div class="item">${badge(s)}<div><div class="dim">${d.name}</div><div class="what">${esc(s.ind)}</div><p>«${esc(s.say)}»</p>${s.plus===GS_PLUS?'<p class="extra">+ citas de Google Scholar</p>':''}</div></div>`
+               : `<div class="item">${badge({m:'–',c:'#c26a00'})}<div><div class="dim">${d.name}</div><div class="what">Sin evidencias</div><p>${NOTHING[d.id]}</p></div></div>`;
+    }).join('');
+    const n=DIMS.filter(d=>st.picks[d.id]).length;
+    h=`<p class="eyebrow">Tu receta</p><h1>${n?`Con ${n===1?'esto':'estos '+n} <em>basta.</em>`:'Esta aportación <em>flojea.</em>'}</h1>
+       <p class="lead">${n?'Un bloque corto por apartado, rellenando los huecos. No añadas más por añadir.':'Prueba con otra aportación.'}</p>
+       <div class="recipe">${items}</div>
+       <div class="row2"><button class="btn go" id="again">Otra aportación</button><button class="btn no" id="copy">Copiar</button><button class="btn no" onclick="print()">Imprimir</button></div>
+       <h3>Antes de enviar</h3>
+       <ul class="checks">${CHECKS.map(c=>`<li><label><input type="checkbox"><span>${c}</span></label></li>`).join('')}</ul>
+       <h3>Las 5 reglas</h3>
+       <ol class="rules">${RULES.map(p=>`<li><b>${p[0]}</b>${p[1]}</li>`).join('')}</ol>`;
+  }
+  app.innerHTML=`<section class="screen">${h}</section>`;
+  window.scrollTo({top:0});
+
+  app.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+    if(st.view==='area') go({area:b.dataset.id,view:'tipo'});
+    else go({tipo:b.dataset.id,view:'step',d:0,i:0,picks:{},noacc:[]});
+  });
+  const on=(id,fn)=>{const e=document.getElementById(id); if(e) e.onclick=fn;};
+  on('yes',keep); on('no',()=>miss()); on('noacc',()=>miss(true));
+  on('cont',()=>{const n=nextDim(); go(n); if(n.view==='end') burst(220);});
+  on('again',()=>go({view:'tipo'}));
+  on('copy',()=>{
+    const txt=DIMS.map(d=>{const s=S[st.picks[d.id]];return d.name.toUpperCase()+'\n'+(s?`${s.ind}\n${s.say}`+(s.plus===GS_PLUS?'\n+ citas de Google Scholar':''):'Sin evidencias');}).join('\n\n');
+    navigator.clipboard.writeText(txt).then(()=>{const c=$('#copy');c.textContent='Copiado ✓';setTimeout(()=>c.textContent='Copiar',1600);});
+  });
+}
+
+/* Confeti */
+const cv=$('#fx'), cx=cv.getContext('2d'); let parts=[], raf=0;
+function burst(n){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  cv.width=innerWidth; cv.height=innerHeight;
+  const cols=['#0a84ff','#bf5af2','#ff375f','#ff9f0a','#30d158','#64d2ff'];
+  for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2, v=6+Math.random()*13;
+    parts.push({x:innerWidth/2,y:innerHeight*.34,vx:Math.cos(a)*v,vy:Math.sin(a)*v-7,r:4+Math.random()*6,c:cols[k%cols.length],l:1,s:Math.random()*6});}
+  if(!raf) raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.l>0);
+  for(const p of parts){p.vy+=.42;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.l-=.011;p.s+=.2;
+    cx.save();cx.globalAlpha=Math.max(p.l,0);cx.translate(p.x,p.y);cx.rotate(p.s);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);cx.restore();}
+  raf=parts.length?requestAnimationFrame(tick):0;
+  if(!raf) cx.clearRect(0,0,cv.width,cv.height);
+}
+restart();
+</script>
+</body>
+</html>
