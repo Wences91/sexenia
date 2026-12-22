@@ -191,7 +191,7 @@ const DIMS = [
   {id:'pub',    name:'Citas y uso',     block:'Impacto científico', w:'60 %', q:'¿Cuánto se ha citado?'},
   {id:'medio',  name:'Medio',           block:'Impacto científico', w:'60 %', q:'¿Dónde se publicó?'},
   {id:'social', name:'Impacto social',  block:'Impacto social',     w:'10 %', q:'¿Ha salido de la academia?'},
-  {id:'abierta',name:'Ciencia abierta', block:'Ciencia abierta',    w:'10 %', q:'¿Puede leerlo cualquiera?'}
+  {id:'abierta',name:'Ciencia abierta', block:'Ciencia abierta',    w:'10 %', q:'¿Has compartido algo más que el texto?'}
 ];
 const AREAS = [
   {id:'tec', ico:'atom',   t:'Ciencias, Salud e Ingeniería', s:'Revistas internacionales'},
@@ -367,11 +367,11 @@ const S = {
     say:'Sus resultados fueron recogidos por __ y se utilizan en __.'},
 
   /* — Ciencia abierta — */
-  oa:{name:'Acceso abierto', title:'Comprueba si se lee sin pagar', ic:'unlock', url:'', acc:FREE, ind:'Texto completo en abierto',
+  oa:{name:'Acceso abierto', title:'Si no hay, mira el acceso abierto', ic:'unlock', url:'', acc:FREE, ind:'Texto completo en abierto',
     look:'Si cualquiera puede leer el texto completo.',
     where:'Abre el DOI en una ventana privada, fuera de la red de tu universidad. Mira también qué licencia Creative Commons lleva y si la revista es diamante: no paga quien lee ni quien publica.',
     good:'Se lee entero en abierto, en la revista o en un repositorio.',
-    how:'Novedad del baremo 2026: depositar en un repositorio es obligatorio y, por sí solo, no puntúa. Lo que se valora es que el texto se lea íntegro en abierto (versión final, preprint o versión aceptada), la revista diamante y las licencias abiertas.',
+    how:'A falta de datos o código, queda el grado de apertura del propio texto. Ojo con el baremo 2026: depositar en un repositorio es obligatorio y, por sí solo, no puntúa. Lo que se valora es que el texto se lea íntegro en abierto (versión final, preprint o versión aceptada), la revista diamante y las licencias abiertas.',
     say:'Texto completo en acceso abierto en __, con licencia __ (__).'},
   depo:{name:'Repositorio', title:'Ábrelo tú en el repositorio', ic:'up', link:'Open Policy Finder', url:'https://openpolicyfinder.jisc.ac.uk', acc:FREE, ind:'Versión aceptada en abierto',
     look:'Qué versión te deja abrir la revista, y con qué embargo.',
@@ -379,12 +379,12 @@ const S = {
     good:'La versión aceptada ya se puede leer en abierto y tienes el enlace permanente.',
     how:'Casi siempre se puede abrir la versión aceptada (el último texto tras la revisión), aunque la revista sea de pago. Repositorios válidos: el de tu institución, temáticos como arXiv, RePEc o Europe PMC, y Zenodo. No valen ResearchGate, Academia.edu ni Dialnet. Compruébalo en OpenDOAR.',
     say:'Versión aceptada disponible en abierto en el repositorio __ (__).'},
-  datos:{name:'Zenodo', title:'Mira si hay datos o código en abierto', m:'Z', url:'https://zenodo.org', acc:FREE, ind:'Datos o código en abierto',
-    look:'Si el trabajo lleva datos o código publicados en abierto.',
-    where:'En Zenodo, GitHub u OSF: ficha del registro, con su DOI, licencia y descargas.',
+  datos:{name:'Zenodo', title:'Mira si hay datos, código o materiales', m:'Z', url:'https://zenodo.org', acc:FREE, ind:'Datos, código o materiales en abierto',
+    look:'Si el trabajo lleva datos, scripts o materiales suplementarios publicados en un repositorio.',
+    where:'En Zenodo, GitHub, OSF o el repositorio de tu universidad: ficha del registro, con su DOI, licencia y descargas.',
     good:'Están en abierto con identificador permanente y licencia, y alguien los ha descargado o usado.',
-    how:'Los datos deben cumplir los principios FAIR: puedes comprobarlo gratis en F-UJI (f-uji.net). El código cuenta si es software libre, con licencia aprobada por la Open Source Initiative. También suman el prerregistro, la metodología en abierto y la ciencia ciudadana.',
-    say:'Los datos están disponibles en abierto en __ (DOI __, licencia __), con __ descargas.'},
+    how:'Esto es lo que de verdad cuenta como ciencia abierta: compartir lo que hay detrás del artículo. Los datos deben cumplir los principios FAIR: puedes comprobarlo gratis en F-UJI (f-uji.net). El código cuenta si es software libre, con licencia aprobada por la Open Source Initiative. También suman el prerregistro, la metodología en abierto y la ciencia ciudadana.',
+    say:'Los datos, el código y los materiales suplementarios están disponibles en abierto en __ (DOI __, licencia __), con __ descargas.'},
   codigo:{name:'Zenodo', title:'Mira si está en abierto', m:'Z', url:'https://zenodo.org', acc:FREE, ind:'Datos y código abiertos',
     look:'Si está publicado en abierto con identificador permanente y licencia.',
     where:'En Zenodo, GitHub u OSF, ficha del registro.',
@@ -422,7 +422,7 @@ const SHOTS = {
   manual:['news.google.com',['«Título entre comillas»'],0,'Busca','tu título','Y revisa tu correo'],
   oa:['doi.org/…',['Ventana privada','Texto completo'],1,'Licencia','CC BY','PDF sin pagar'],
   depo:['openpolicyfinder.jisc.ac.uk',['Revista','Política'],1,'Puedes abrir','Versión aceptada','Y con qué embargo'],
-  datos:['zenodo.org',['Registro'],0,'DOI','10.5281/…','Licencia y descargas'],
+  datos:['zenodo.org',['Registro'],0,'DOI','10.5281/…','Datos, scripts y materiales'],
   codigo:['zenodo.org',['Registro'],0,'DOI','10.5281/…','Licencia abierta']
 };
 const LOGO = {plumx:'plumanalytics.com', dim:'dimensions.ai', sjr:'scimagojr.com', alt:'altmetric.com', idr:'dialnet.unirioja.es', dialnetc:'dialnet.unirioja.es', jcr:'clarivate.com', wos:'clarivate.com'};
@@ -442,7 +442,7 @@ function social(){
   return no.includes('scopus') ? ['dim','manual'] : ['dim','plumx','manual'];
 }
 function route(a,t){
-  const ab=['oa','depo','datos'];
+  const ab=['datos','oa','depo'];   // primero datos, código y materiales; si no hay, el repositorio
   if(t==='lib') return {pub:['wos','scopus','dialnetc','gs','resenas'], medio:['libromedio','cea'], social:['worldcat','alt','manual'], abierta:['oa','depo']};
   if(t==='con') return {pub:['scopus','wos','gs','uso'], medio:['core','actas'], social:social(), abierta:ab};
   if(t==='otr') return {pub:['usootro','gs'], medio:['otromedio'], social:['alt','manual'], abierta:['codigo']};
