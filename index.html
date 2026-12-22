@@ -79,7 +79,7 @@ svg.i{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-
 .look{font-family:var(--serif);font-size:22px;line-height:1.35;margin:0 0 8px}
 .where{color:var(--mute);margin:0 0 22px}
 .shot{margin:0 0 8px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
-.shot img.real{display:block;width:100%;max-height:340px;object-fit:contain;background:#fff}
+.shot img.real{display:block;width:100%;max-height:440px;object-fit:contain;background:#fff}
 .bar{padding:9px 14px;font-size:12.5px;color:var(--mute);border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tabs{display:flex;gap:6px;padding:12px 14px 0;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mute)}
 .tabs b{font-weight:400}.tabs b.on{color:var(--ink);border-bottom:1.5px solid var(--ink)}
@@ -213,14 +213,14 @@ const ENOUGH={ic:'check',t:'No busques en más sitios: con esto ya está demostr
 const S = {
   /* — Citas y uso — */
   wos:{name:'Web of Science', m:'WoS', url:'https://www.webofscience.com', acc:SUB, ind:'Impacto normalizado (CNCI)',
-    look:'El impacto normalizado (CNCI) y las citas («Times Cited»).',
-    where:'Busca por título o DOI y abre el registro. Las citas están arriba a la derecha. El CNCI está más abajo: baja hasta el bloque de comparativa de citas («benchmarking»), que solo aparece si tu universidad lo tiene contratado.',
-    good:'El CNCI es mayor que 1. Si no te sale ese bloque: tiene bastantes citas para su año.',
+    look:'El impacto normalizado (CNCI), el percentil y las citas («Times Cited»).',
+    where:'Busca por título o DOI y abre el registro. Las citas están arriba a la derecha. El CNCI y el percentil salen en el panel «Comparison metrics from InCites», que solo aparece si tu universidad tiene contratado InCites.',
+    good:'El CNCI es mayor que 1, o el percentil es 75 o más. Si no te sale ese panel: tiene bastantes citas para su año.',
     how:'El CNCI compara tus citas con la media mundial de tu área, año y tipo de documento: 1 es la media, 1,5 es un 50 % más. El baremo pide descontar tus autocitas y valora los indicadores normalizados. Si ves la marca de «Highly Cited Paper», apúntala también.',
-    say:'Ha recibido un __ % más de citas que la media mundial de su área (CNCI de __; __ citas en Web of Science sin autocitas; consulta: __).', plus:GS_PLUS},
+    say:'Ha recibido un __ % más de citas que la media mundial de su área (CNCI de __, percentil __; __ citas en Web of Science sin autocitas; consulta: __).', plus:GS_PLUS},
   scopus:{name:'Scopus', m:'Sc', url:'https://www.scopus.com', acc:SUB, ind:'Impacto normalizado (FWCI)',
     look:'El FWCI y el percentil de citas.',
-    where:'Busca por título o DOI, abre el documento y entra en «Métricas».',
+    where:'Busca por título o DOI y abre el documento: el FWCI y el percentil salen arriba a la derecha, junto a las citas. El detalle está en la pestaña «Impact».',
     good:'El FWCI es mayor que 1, o el percentil es 75 o más.',
     how:'1 es la media mundial de trabajos de tu misma área, año y tipo. Un 1,53 significa «un 53 % más de citas que la media». Percentil 90 = estás en el 10 % más citado. Descuenta tus autocitas del recuento.',
     say:'Ha recibido un __ % más de citas que la media mundial de su área (FWCI de __, percentil __; __ citas en Scopus sin autocitas; consulta: __).', plus:GS_PLUS},
@@ -338,13 +338,13 @@ const S = {
     say:'Ha sido mencionado en __ noticias y __ documentos de políticas (Altmetric; consulta: __).', plus:ENOUGH},
   dim:{name:'Dimensions', m:'Dim', url:'https://app.dimensions.ai', acc:'Gratis con registro', ind:'Menciones no académicas (Altmetric, vía Dimensions)',
     look:'La rosquilla de colores de Altmetric: menciones en noticias, políticas y Wikipedia.',
-    where:'Entra con una cuenta gratuita, busca tu trabajo por título o DOI y abre su ficha. Pulsa la rosquilla para ver quién lo menciona.',
+    where:'Entra con una cuenta gratuita, busca tu trabajo por título o DOI y abre su ficha. La rosquilla de Altmetric está a la derecha, en «Publication metrics»: púlsala para ver quién lo menciona.',
     good:'Hay menciones en noticias, políticas o Wikipedia.',
     how:'Lo que vale es quién te menciona, no la puntuación sola: los criterios piden evitar los meros conteos.',
     say:'Ha sido mencionado en __ noticias y __ documentos de políticas (Altmetric; consulta: __).', plus:ENOUGH},
   plumx:{name:'PlumX', title:'¿Tienes Scopus? Mira PlumX', here:'Sigues en Scopus: mira PlumX', m:'Px', url:'https://www.scopus.com', link:'Scopus', acc:SUB, ind:'Menciones no académicas (PlumX)',
     look:'Menciones en noticias y citas en documentos de políticas.',
-    where:'En Scopus, en el mismo documento: «Métricas» y luego «PlumX».',
+    where:'En Scopus, en el mismo documento: pestaña «Impact» y baja hasta «PlumX metrics». Pulsa «View PlumX details» para ver quién lo menciona.',
     good:'Hay menciones en medios o una cita en un informe, guía o norma.',
     how:'Una sola cita en un documento de un ministerio, la OMS o la Comisión Europea es una evidencia muy potente: el baremo habla de documentos normativos, informes de políticas, guías clínicas y patentes.',
     say:'Ha sido citado en el documento __ de __ (PlumX; consulta: __).', plus:ENOUGH},
@@ -391,8 +391,8 @@ const S = {
 /* Esquema de dónde sale el dato: [dirección, [clics], pestaña activa, etiqueta, valor de ejemplo, extra]
    Para usar una captura real, guarda capturas/<id>.png (p. ej. capturas/scopus.png) y sustituirá al esquema. */
 const SHOTS = {
-  wos:['webofscience.com',['Buscar','Registro completo','Baja hasta «benchmarking»'],2,'CNCI','1,46','Times Cited 29'],
-  scopus:['scopus.com',['Buscar','Documento','Métricas'],2,'FWCI','1,53','Percentil 92'],
+  wos:['webofscience.com',['Buscar','Registro completo','Comparison metrics from InCites'],2,'CNCI','1,46','Percentil 82'],
+  scopus:['scopus.com',['Buscar','Documento'],1,'FWCI','1,53','Percentil 92'],
   libre:['openalex.org',['Buscar','Ficha del trabajo'],1,'FWCI','1,8','Cited by 56'],
   dialnetc:['dialnet.unirioja.es/metricas',['Tu nombre','Perfil','Publicaciones'],2,'Citas','12','Junto a cada título'],
   gs:['scholar.google.com',['«Título entre comillas»','Resultados'],1,'Citado por','221','Debajo del resultado'],
@@ -412,7 +412,7 @@ const SHOTS = {
   otromedio:['registro oficial',['Ficha'],0,'Estado','Concedida','En explotación'],
   alt:['altmetric.com',['Tu trabajo','Botón Altmetric it!'],1,'Noticias','7','Políticas 2 · Wikipedia 1'],
   dim:['app.dimensions.ai',['Buscar','Ficha','Rosquilla Altmetric'],2,'Noticias','7','Políticas 2 · Wikipedia 1'],
-  plumx:['scopus.com',['Documento','Métricas','PlumX'],2,'Menciones','5','Citas en políticas 1'],
+  plumx:['scopus.com',['Documento','Impact','PlumX metrics'],2,'Menciones','5','Citas en políticas 1'],
   worldcat:['search.worldcat.org',['Libro','Bibliotecas que lo tienen'],1,'Bibliotecas','148','En todo el mundo'],
   manual:['news.google.com',['«Título entre comillas»'],0,'Busca','tu título','Y revisa tu correo'],
   oa:['doi.org/…',['Ventana privada','Texto completo'],1,'Licencia','CC BY','PDF sin pagar'],
