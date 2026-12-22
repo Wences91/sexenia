@@ -23,11 +23,12 @@ a:hover{text-decoration-color:currentColor}
 #night,#dawn{position:fixed;inset:0;z-index:50}
 #dawn{z-index:40;pointer-events:none;background:linear-gradient(180deg,#000 0%,#05070f 18%,#111933 34%,#3d3a63 48%,#a8686a 60%,#e8ac83 70%,#f4dcbd 80%,#eef0ee 92%,#e6ecf0 100%);background-size:100% 400%;background-position:0 0}
 #night{background:#000;color:#f4f4f2;display:grid;place-items:center;padding:32px;cursor:pointer}
-.say{max-width:31em;font-family:var(--serif);font-size:clamp(19px,2.6vw,24px);line-height:1.6}
-.say p{margin:0 0 1.1em;opacity:0;animation:emerge 1.6s ease forwards}
-.say p:nth-child(1){animation-delay:.5s}.say p:nth-child(2){animation-delay:2s}.say p:nth-child(3){animation-delay:3.4s}
-.say p.dim{color:#a9adb0;font-size:.82em}
-#enter{margin-top:1.4em;font-family:var(--sans);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#f4f4f2;padding:13px 26px;border:1px solid rgba(255,255,255,.45);opacity:0;animation:emerge 1.6s ease 4.6s forwards;transition:background .3s,color .3s}
+.say{max-width:30em;font-family:Arial,Helvetica,sans-serif}
+.rx{display:flex;align-items:center;gap:24px;margin:0 0 26px;font-size:clamp(21px,3.4vw,30px);line-height:1.2;opacity:0;animation:emerge 1.4s ease forwards}
+.rx svg{flex:none;width:58px;height:58px}
+.rx:nth-child(1){animation-delay:.5s}.rx:nth-child(2){animation-delay:1.7s}.rx:nth-child(3){animation-delay:2.9s}
+.say p.dim{margin:34px 0 0;color:#9da1a4;font-size:14.5px;line-height:1.55;max-width:34em;opacity:0;animation:emerge 1.6s ease 4.1s forwards}
+#enter{margin-top:1.4em;font-family:var(--sans);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#f4f4f2;padding:13px 26px;border:1px solid rgba(255,255,255,.45);opacity:0;animation:emerge 1.6s ease 4.9s forwards;transition:background .3s,color .3s}
 #enter:hover{background:#f4f4f2;color:#000}
 @keyframes emerge{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 body.up #night{opacity:0;pointer-events:none;transition:opacity 1.5s ease}
@@ -153,9 +154,10 @@ footer details p,footer .refs{font-size:14px}
 <body>
 <div id="night" role="dialog" aria-label="Aviso">
   <div class="say">
-    <p>Esto no es más que una guía orientativa para ayudar en la búsqueda de indicadores para las aportaciones del sexenio.</p>
-    <p>Lee detenidamente la convocatoria y el baremo de ANECA. Esta guía no los sustituye ni garantiza una evaluación positiva, y sus umbrales son reglas prácticas, no criterios oficiales.</p>
-    <p class="dim">Para más información, consulta con un profesional.</p>
+    <div class="rx"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-8 24 24)"><rect x="11" y="5" width="26" height="38" rx="2" fill="#fff"/><path d="M16 13h16M16 19h16M16 25h16M16 31h10" stroke="#000" stroke-width="2.4" stroke-linecap="round"/></g></svg><span>Lea la convocatoria</span></div>
+    <div class="rx"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="9" y="26" width="8" height="13" fill="#fff"/><rect x="20" y="16" width="8" height="23" fill="#fff"/><rect x="31" y="7" width="8" height="32" fill="#fff"/></svg><span>de este sexenio y</span></div>
+    <div class="rx"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="5.5" fill="#fff"/><path d="M13 26c0-6 5-9.500 11-9.500s11 3.500 11 9.500z" fill="#fff"/><rect x="7" y="27" width="34" height="17" fill="#fff"/><text x="24" y="41" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" fill="#000">?</text></svg><span>consulte a un profesional</span></div>
+    <p class="dim">Esto no es más que una guía orientativa para buscar indicadores para el sexenio. No sustituye a los criterios de ANECA ni garantiza ningún resultado.</p>
     <button id="enter">Entendido</button>
   </div>
 </div>
