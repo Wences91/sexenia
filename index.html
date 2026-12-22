@@ -27,6 +27,7 @@ a:hover{text-decoration-color:currentColor}
 .rx{display:flex;align-items:center;gap:24px;margin:0 0 26px;font-size:clamp(21px,3.4vw,30px);line-height:1.2;opacity:0;animation:emerge 1.4s ease forwards}
 .rx svg{flex:none;width:58px;height:58px}
 .rx:nth-child(1){animation-delay:.5s}.rx:nth-child(2){animation-delay:1.7s}.rx:nth-child(3){animation-delay:2.9s}
+.say p.dim+p.dim{margin-top:12px}
 .say p.dim{margin:34px 0 0;color:#9da1a4;font-size:14.5px;line-height:1.55;max-width:34em;opacity:0;animation:emerge 1.6s ease 4.1s forwards}
 #enter{margin-top:1.4em;font-family:var(--sans);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#f4f4f2;padding:13px 26px;border:1px solid rgba(255,255,255,.45);opacity:0;animation:emerge 1.6s ease 4.9s forwards;transition:background .3s,color .3s}
 #enter:hover{background:#f4f4f2;color:#000}
@@ -156,8 +157,9 @@ footer details p,footer .refs{font-size:14px}
   <div class="say">
     <div class="rx"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-8 24 24)"><rect x="11" y="5" width="26" height="38" rx="2" fill="#fff"/><path d="M16 13h16M16 19h16M16 25h16M16 31h10" stroke="#000" stroke-width="2.4" stroke-linecap="round"/></g></svg><span>Lea la convocatoria</span></div>
     <div class="rx"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42h36" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="9" y="26" width="8" height="13" fill="#fff"/><rect x="20" y="16" width="8" height="23" fill="#fff"/><rect x="31" y="7" width="8" height="32" fill="#fff"/></svg><span>de este sexenio y</span></div>
-    <div class="rx"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="5.5" fill="#fff"/><path d="M13 26c0-6 5-9.500 11-9.500s11 3.500 11 9.500z" fill="#fff"/><rect x="7" y="27" width="34" height="17" fill="#fff"/><text x="24" y="41" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" fill="#000">?</text></svg><span>consulte a un profesional</span></div>
-    <p class="dim">Esto no es más que una guía orientativa para buscar indicadores para el sexenio. No sustituye a los criterios de ANECA ni garantiza ningún resultado.</p>
+    <div class="rx"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="9" r="5.5" fill="#fff"/><path d="M13 26c0-6 5-9.500 11-9.500s11 3.500 11 9.500z" fill="#fff"/><rect x="7" y="27" width="34" height="17" fill="#fff"/><text x="24" y="41" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="15" fill="#000">?</text></svg><span>consulte a un bibliómetra</span></div>
+    <p class="dim">Esto no es más que un recurso didáctico para entender que no hay que mirar en todos los sitios ni recurrir a fuentes extrañas, sino seleccionar las mejores evidencias.</p>
+    <p class="dim">Si un indicador le genera dudas, no lo use: es mejor no poner nada. No sustituye a los criterios de ANECA ni garantiza ningún resultado. Ante cualquier duda, consulte a un bibliómetra.</p>
     <button id="enter">Entendido</button>
   </div>
 </div>
