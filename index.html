@@ -448,8 +448,8 @@ function route(a,t){
   if(t==='otr') return {pub:['usootro','gs'], medio:['otromedio'], social:['alt','manual'], abierta:['codigo']};
   const soc=social();
   if(a==='tec') return {pub:['wos','scopus','libre','gs','uso'], medio:['jcr','sjr','sellos','editorial'], social:soc, abierta:ab};
-  if(a==='soc') return {pub:['wos','scopus','dialnetc','gs','uso'], medio:['jcr','sjr','idr','fecyt','sellos','editorial'], social:soc, abierta:ab};
-  return {pub:['dialnetc','gs','scopus','uso'], medio:['idr','fecyt','sjr','sellos','editorial'], social:soc, abierta:ab};
+  /* Sociales y Humanidades: se comprueba WoS y Scopus por si acaso; que el trabajo esté ya es relevante */
+  return {pub:['wos','scopus','dialnetc','gs','uso'], medio:['jcr','sjr','idr','fecyt','sellos','editorial'], social:soc, abierta:ab};
 }
 
 /* ───────── Iconos propios (trazo fino, 24×24) ───────── */
@@ -542,11 +542,13 @@ function render(){
   } else if(st.view==='step'){
     const dim=DIMS[st.d], l=list(), s=S[l[st.i]], last=st.i===l.length-1, sub=s.acc===SUB;
     const here=s.here&&st.picks.pub==='scopus';
+    const rare=(st.area==='hum'||st.tipo==='lib')&&['wos','scopus','jcr','sjr'].includes(s.id);
     const title=here?s.here:s.title||(sub?`¿Tienes ${s.name}?`:`Abre ${s.name}`);
     h=`<p class="eyebrow">${dim.block} · ${dim.w} del baremo · opción ${st.i+1} de ${l.length}</p><h1>${dim.q}</h1>
       <div class="src">${mark(s)}<div><h2>${esc(title)}</h2><span class="acc">${s.acc}</span></div></div>
       <p class="look">${esc(s.look)}</p>
       <p class="where">${esc(s.where)}</p>
+      ${rare?'<p class="where">En tu caso no siempre aparece, pero compruébalo por si acaso: a veces sale, y que el trabajo esté recogido aquí ya es un dato relevante que puedes mencionar.</p>':''}
       ${shot(s)}
       <div class="good"><small>Sale bien si</small><p>${esc(s.good)}</p></div>
       <div class="more">${s.url?`<a href="${s.url}" target="_blank" rel="noopener">Abrir ${esc(s.link||s.name)} ↗</a>`:''}
